@@ -10,7 +10,7 @@
           <div class="app-icon">🎓</div>
           <div>
             <h1 class="app-name">学生信息助手</h1>
-            <p class="app-version">v1.3.0</p>
+            <p class="app-version">v1.3.1</p>
           </div>
         </div>
       </div>
@@ -40,12 +40,19 @@
           <ul class="note-list">
             <li>数据通过 <code>localStorage</code> 保存，刷新页面不会丢失。</li>
             <li>请勿在公共或共享设备上使用，避免他人查看您的信息。</li>
-            <li>不同部署站点（Netlify / Vercel / Cloudflare Pages）数据<strong>不互通</strong>，建议固定使用一个域名。</li>
+            <li>
+              不同部署站点（Netlify / Vercel / Cloudflare
+              Pages）数据<strong>不互通</strong>，建议固定使用一个域名。
+            </li>
             <li>如需清除所有数据，请在浏览器中手动清除该站点的本地存储。</li>
-            <li><strong>访问限制说明</strong>：
+            <li>
+              <strong>访问限制说明</strong>：
               <ul class="sub-list">
                 <li><strong>Netlify</strong>：有流量配额限制，高峰期可能无法访问；</li>
-                <li><strong>Vercel</strong>：因网络策略限制，<strong>无法正常加载新闻</strong>，且国内访问可能不稳定；</li>
+                <li>
+                  <strong>Vercel</strong
+                  >：因网络策略限制，<strong>无法正常加载新闻</strong>，且国内访问可能不稳定；
+                </li>
                 <li><strong>Cloudflare Pages</strong>：国内访问更稳定，推荐优先使用。</li>
               </ul>
             </li>
@@ -60,7 +67,13 @@
         <!-- 当前站点 -->
         <van-collapse-item name="sites" title="🌐 当前可用站点">
           <div class="domain-grid">
-            <a v-for="site in sites" :key="site.url" :href="site.url.trim()" target="_blank" class="domain-card">
+            <a
+              v-for="site in sites"
+              :key="site.url"
+              :href="site.url.trim()"
+              target="_blank"
+              class="domain-card"
+            >
               {{ site.name }}
               <van-icon name="arrow" size="14" class="domain-arrow" />
             </a>
@@ -88,9 +101,7 @@
 
       <!-- 联系开发者（一行简洁展示） -->
       <div class="card contact-card" @click="sendEmail">
-        <p class="contact-text">
-          开发者：<span class="developer-name">煜</span>
-        </p>
+        <p class="contact-text">开发者：<span class="developer-name">煜</span></p>
       </div>
 
       <div class="footer">© {{ new Date().getFullYear() }} 学生信息助手</div>
@@ -117,7 +128,7 @@ const goBack = () => {
 const sites = [
   { name: 'Netlify 部署', url: 'https://xuexin.netlify.app/' },
   { name: 'Vercel 部署', url: 'https://xuexin-dusky.vercel.app/' },
-  { name: 'Cloudflare Pages', url: 'https://xuexin.pages.dev/#/' }
+  { name: 'Cloudflare Pages', url: 'https://xuexin.pages.dev/#/' },
 ]
 
 // 使用步骤
@@ -125,36 +136,47 @@ const steps = [
   '在「我的」页面点击头像，编辑个人信息或上传头像',
   '在「我的」→“退出登录”区域，编辑教育相关信息',
   '填写完成后点击“保存”，数据将自动存入浏览器',
-  '下次访问同一域名时，信息会自动加载'
+  '下次访问同一域名时，信息会自动加载',
 ]
 
 // 常见问题
 const faqs = [
-  { q: '数据会上传到服务器吗？', a: '不会。所有数据仅保存在您当前浏览器的 localStorage 中，完全本地化。' },
+  {
+    q: '数据会上传到服务器吗？',
+    a: '不会。所有数据仅保存在您当前浏览器的 localStorage 中，完全本地化。',
+  },
   { q: '换域名后数据还在吗？', a: '不在。不同域名被视为不同站点，浏览器数据隔离，无法共享。' },
   { q: '如何清除所有信息？', a: '在浏览器设置中清除该站点的 Cookie 与本地存储即可。' },
-  { q: '支持手机使用吗？', a: '支持！页面已适配移动端，可在手机浏览器中正常使用。' }
+  { q: '支持手机使用吗？', a: '支持！页面已适配移动端，可在手机浏览器中正常使用。' },
 ]
 
 // 更新日志
 const recentLogs = [
+  {
+    version: '1.3.1',
+    date: '2026-09-15',
+    changes: [
+      { type: 'feature', desc: '修改bug' },
+      { type: 'improvement', desc: '优化表单编辑' },
+    ],
+  },
   {
     version: '1.3.0',
     date: '2025-10-25',
     changes: [
       { type: 'feature', desc: '补充学籍、学历、学位等剩余页面' },
       { type: 'perf', desc: '优化页面加载性能，提升响应速度' },
-      { type: 'improvement', desc: '完善表单修改时的排序逻辑与冲突处理' }
-    ]
+      { type: 'improvement', desc: '完善表单修改时的排序逻辑与冲突处理' },
+    ],
   },
   {
     version: '1.2.0',
     date: '2025-10-24',
     changes: [
       { type: 'feature', desc: '新增信息修改功能入口' },
-      { type: 'improvement', desc: '优化表单编辑体验与数据同步机制' }
-    ]
-  }
+      { type: 'improvement', desc: '优化表单编辑体验与数据同步机制' },
+    ],
+  },
 ]
 
 // 工具函数
@@ -217,7 +239,9 @@ const sendEmail = () => {
   padding: 22px;
   margin-bottom: 20px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .card:hover {
@@ -354,7 +378,9 @@ code {
   text-decoration: none;
   color: #0f172a;
   font-size: 15px;
-  transition: background 0.2s, transform 0.2s;
+  transition:
+    background 0.2s,
+    transform 0.2s;
 }
 
 .domain-card:hover {

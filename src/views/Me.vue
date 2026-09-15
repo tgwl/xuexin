@@ -9,13 +9,7 @@
 
     <!-- 用户信息区（左对齐） -->
     <div class="user-info" @click="editaccount()">
-    <van-image
-  round
-  width="60px"
-  height="60px"
-  :src="avatar"
-  fit="cover"
-/>
+      <van-image round width="60px" height="60px" :src="avatar" fit="cover" />
       <div class="user-detail">
         <div class="user-name">{{ name }}</div>
         <div class="user-phone">138****5678</div>
@@ -24,7 +18,13 @@
 
     <!-- 功能列表 -->
     <van-cell-group inset>
-      <van-cell v-for="item in menuList" :key="item.id" :title="item.title" is-link @click="handleClick(item)">
+      <van-cell
+        v-for="item in menuList"
+        :key="item.id"
+        :title="item.title"
+        is-link
+        @click="handleClick(item)"
+      >
         <template #icon>
           <Icon :icon="item.icon" class="menu-icon" />
         </template>
@@ -43,71 +43,73 @@
 </template>
 
 <script setup>
-import { Icon } from '@iconify/vue';
-import { useRouter } from 'vue-router';
-import { ref, onMounted } from 'vue';
+import { Icon } from '@iconify/vue'
+import { useRouter } from 'vue-router'
+import { ref, onMounted } from 'vue'
 
-const router = useRouter();
+const router = useRouter()
 
 // 默认头像
-const defaultAvatar = 'https://img01.yzcdn.cn/vant/cat.jpeg';
-const defaultName ="张三";
+const defaultAvatar = 'https://img01.yzcdn.cn/vant/cat.jpeg'
+const defaultName = '张三'
 
 // 响应式头像 URL
-const avatar = ref(defaultAvatar);
-const name =ref(defaultName);
+const avatar = ref(defaultAvatar)
+const name = ref(defaultName)
 
 // 从 localStorage 读取 studentInfo
 const loadAvatar = () => {
-  const raw = localStorage.getItem('studentInfo');
+  const raw = localStorage.getItem('studentInfo')
   if (raw) {
     try {
-      const obj = JSON.parse(raw); // ✅ 先解析成对象
+      const obj = JSON.parse(raw) // ✅ 先解析成对象
 
-      avatar.value = obj.avatar || defaultAvatar;
-      name.value = obj.xm || defaultName;
+      avatar.value = obj.avatar || defaultAvatar
+      name.value = obj.xm || defaultName
     } catch (e) {
-      console.error('JSON 解析失败:', e);
+      console.error('JSON 解析失败:', e)
     }
   } else {
-    console.log('localStorage 中没有 studentInfo');
+    console.log('localStorage 中没有 studentInfo')
   }
-};
-
+}
 
 onMounted(() => {
-  loadAvatar();
-});
+  loadAvatar()
+})
 
 // 菜单配置保持不变
 const menuList = [
   { id: 'about', title: '关于', icon: 'mdi:information-outline', route: '/about' },
-  { id: 'help', title: '帮助中心', icon: 'mdi:help-circle-outline', url: 'https://kl.chsi.com.cn/wap/help/index.action?state=chsiapp&f=wap' },
-  { id: 'logout-account', title: '注销账号', icon: 'mdi:account-remove-outline', route: '/logout' }
-];
+  {
+    id: 'help',
+    title: '帮助中心',
+    icon: 'mdi:help-circle-outline',
+    url: 'https://kl.chsi.com.cn/wap/help/index.action?state=chsiapp&f=wap',
+  },
+  { id: 'logout-account', title: '注销账号', icon: 'mdi:account-remove-outline', route: '/logout' },
+]
 
 const handleClick = (item) => {
   if (item.route) {
-    router.push(item.route).catch(err => {
+    router.push(item.route).catch((err) => {
       if (err.name !== 'NavigationDuplicated') {
-        console.error('路由跳转错误:', err);
+        console.error('路由跳转错误:', err)
       }
-    });
+    })
   } else if (item.url) {
-    window.location.href = item.url;
+    window.location.href = item.url
   }
-};
+}
 
 const editview = () => {
-  router.push('/edit');
-};
+  router.push('/edit')
+}
 
 const editaccount = () => {
-  router.push('/account');
-};
+  router.push('/account')
+}
 </script>
-
-
 
 <style scoped>
 .my-page {
